@@ -1,0 +1,110 @@
+* {
+    /* `otf-font-awesome` is required to be installed for icons */
+    font-family: JetBrainsMonoNerdFontPropo, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0);
+    color: #BDAE93;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0;
+}
+
+/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
+button:hover {
+    box-shadow: inset 0 -2px #c3ad99;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    background-color: transparent;
+    color: #BDAE93;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0);
+}
+
+#workspaces button.empty {
+    color: #B16286;
+}
+
+#workspaces button.focused, #workspaces button.active {
+    background-color: transparent;
+    font-weight: 900;
+    box-shadow: inset 0 -2px #BDAE93;
+    color: #BDAE93;
+}
+
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+}
+
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+
+#network {
+    color: #7C6F64;
+}
+#workspaces {
+    margin: 0 4px;
+}
+
+/* If workspaces is the leftmost module, omit left margin */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* If workspaces is the rightmost module, omit right margin */
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
+}
+
+#clock {
+    background-color: transparent;
+    color: #7C6F64;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+
+label:focus {
+    background-color: #000000;
+}
+
+#cpu {
+    background-color: transparent;
+    color: #7C6F64;
+}
+
+#memory {
+    background-color: transparent;
+    color: #7C6F64;
+}
+
+#temperature {
+    background-color: transparent;
+    color: #7C6F64;
+}
